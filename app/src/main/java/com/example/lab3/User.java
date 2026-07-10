@@ -5,20 +5,43 @@ import java.util.List;
 
 public class User {
     //Attributes
-    public int userid;
-    public String password;
-    public String username;
-    public List<Note> notes = new ArrayList<>();
-
-
+    private String userid;
+    private String username;
+    private String userPassword;
+    private String fullName;
+    private final List<Note> notes;
     //Method
-    public void login(String password,String username){
-        System.out.println(username+password);
+    public User(String userid, String username, String userPassword, String fullName){
+        this.userid = userid;
+        this.username = username;
+        this.userPassword = userPassword;
+        this.fullName = fullName;
+        this.notes = new ArrayList<>();
+    }
+    public String getUserid(){
+        return userid;
+    }
+    public String getUsername(){
+        return username;
+    }
+    public void setUsername(String username){
+     this.username=username;
+    }
+    public String getFullName(){
+        return fullName;
+    }
+    public void setFullName(String fullName){
+        this.fullName = fullName;
     }
     public void addNote(Note note){
         notes.add(note);
     }
-    void deleteNote(Note note){
+    public void deleteNote(Note note){
         notes.remove(note);
     }
+    public List<Note> getAllNote(){
+        return notes;
+    }
 }
+
+

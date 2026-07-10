@@ -20,38 +20,19 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        User user1 = new User("U001", "ren", "1234", "Ren Suttirak");
 
-        Note note1 = new Note();
-        Note note2 = new Note();
-        User user1 = new User();
-        User user2 = new User();
+        TextNote textNote1 = new TextNote("Ren note", "Hello from text note");
+        CheckListNote checklist1 = new CheckListNote("My CheckList", "");
+        checklist1.getCheckList().add("Work 1");
+        checklist1.getCheckList().add("Work 2");
 
-        note1.title = "Ren Lab3";
-        note1.content = "design diagram";
-        note1.createdDate = "030726";
-        note1.getSummery();
+        user1.addNote(textNote1);
+        user1.addNote(checklist1);
 
-        note2.title = "2Ren";
-        note2.content = "Ren";
-        note2.createdDate = "9999";
-        note2.getSummery();
-
-        user1.userid = 1;
-        user1.username = "Uren";
-        user1.password = "Aad123";
-        user1.notes.add(note1);
-        user1.login("Aad123","Ren");
-        user1.addNote(note2);
-        user1.deleteNote(note1);
-
-        user2.userid = 2;
-        user2.username = "Rin";
-        user2.password = "Ad123";
-        user2.notes.add(note1);
-        user2.login("Ad123","Rin");
-        user2.addNote(note2);
-        user2.deleteNote(note1);
-
+        System.out.println("User Name: " + user1.getFullName());
+        System.out.println(user1.getAllNote().get(0).getSummary());
+        System.out.println(user1.getAllNote().get(1).getSummary());
 
     }
 }
