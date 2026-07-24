@@ -8,12 +8,12 @@ public abstract class Note {
     //Attributes
    private String title;
    private String content;
-   private Date createdDate;
+   private Date Date;
 
 public Note(String title, String content){
     this.title = title;
     this.content = content;
-    this.createdDate = new Date();
+    this.Date = new Date();
 }
     public String getTitle(){
     return title;
@@ -27,16 +27,16 @@ public Note(String title, String content){
     public void setContent(String content){
         this.content = content;
     }
-    public Date getCreatedDate(){
-        return createdDate;
+    public Date getDate(){
+        return Date;
     }
-    public void setCreatedDate(Date createdDate){
-        this.createdDate = createdDate;
+    public void setDate(Date createdDate){
+        this.Date = createdDate;
     }
 
     public String formatDate() {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-        return sdf.format(createdDate);
+        return sdf.format(Date);
     }
     abstract String getSummary();
 }

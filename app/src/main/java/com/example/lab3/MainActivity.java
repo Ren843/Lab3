@@ -1,6 +1,8 @@
 package com.example.lab3;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.content.Intent;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,7 +10,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import android.view.View;
+
 public class MainActivity extends AppCompatActivity {
+    Button mButton;
+    Button mButton2,addButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,5 +40,27 @@ public class MainActivity extends AppCompatActivity {
         System.out.println(user1.getAllNote().get(0).getSummary());
         System.out.println(user1.getAllNote().get(1).getSummary());
 
+        mButton = findViewById(R.id.button);
+        addButton = findViewById(R.id.button2);
+        mButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // event handle
+                System.out.println("Button Clicked");
+                Intent aboutMe = new Intent(getApplicationContext(), AboutMeActivity.class);
+                startActivity(aboutMe);
+
+            }
+        });
+        addButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                // event handle
+                System.out.println("Button Clicked");
+                Intent addNote = new Intent(getApplicationContext(), AddNote.class);
+                startActivity(addNote);
+
+            }
+        });
     }
 }
